@@ -9,14 +9,46 @@ Retro spirit, modern utility flow: old-school look, runtime-first engine.
 ## 📦 NPM Quick Start
 
 ```bash
-npm install chaiui
+npm install @gaurav009/chaiui
 ```
 
 ```html
 <script type="module">
-  import "chaiui/src/index.js";
+  import "@gaurav009/chaiui";
 </script>
 ```
+
+CDN (after publish):
+
+```html
+<script src="https://unpkg.com/@gaurav009/chaiui/dist/chai-ui.js"></script>
+```
+
+---
+
+## 🛠️ Build For dist
+
+```bash
+npm install
+npm run build
+```
+
+Build output:
+
+- `dist/chai-ui.esm.js` (ES module for npm import)
+- `dist/chai-ui.js` (browser IIFE for CDN)
+
+---
+
+## 🚀 Publish To npm
+
+```bash
+npm login
+npm version patch
+npm publish
+```
+
+Tip: `prepublishOnly` script automatically runs build before publish.
 
 ---
 

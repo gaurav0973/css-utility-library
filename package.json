@@ -1,16 +1,37 @@
 {
-  "name": "chaiui",
+  "name": "@gaurav009/chaiui",
   "version": "1.0.0",
-  "description": "",
-  "main": "dist/chai-ui.js",
+  "description": "Old-school chai-themed runtime CSS utility library",
+  "main": "dist/chai-ui.esm.js",
+  "module": "dist/chai-ui.esm.js",
+  "exports": {
+    ".": {
+      "import": "./dist/chai-ui.esm.js",
+      "default": "./dist/chai-ui.esm.js"
+    }
+  },
+  "unpkg": "dist/chai-ui.js",
+  "jsdelivr": "dist/chai-ui.js",
+  "files": [
+    "dist",
+    "readme.md"
+  ],
   "directories": {
     "test": "test"
   },
   "scripts": {
-    "build": "node build.js"
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "node scripts/build.mjs",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.25.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
