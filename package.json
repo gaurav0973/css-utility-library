@@ -1,6 +1,6 @@
 {
   "name": "@gaurav009/chaiui",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Old-school chai-themed runtime CSS utility library",
   "main": "dist/chai-ui.esm.js",
   "module": "dist/chai-ui.esm.js",
