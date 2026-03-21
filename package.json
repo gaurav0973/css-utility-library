@@ -1,7 +1,7 @@
 {
   "name": "@gaurav009/chai-ui",
   "version": "1.0.0",
-  "description": "A lightweight, **JavaScript-powered utility-first styling library** that brings a warm, chai-inspired design system to the browser — without any build tools.",
+  "description": "Old-school chai-themed runtime CSS utility library",
   "homepage": "https://github.com/gaurav0973/css-utility-library#readme",
   "bugs": {
     "url": "https://github.com/gaurav0973/css-utility-library/issues"
@@ -13,12 +13,29 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "main": "dist/chai-ui.esm.js",
+  "module": "dist/chai-ui.esm.js",
+  "exports": {
+    ".": {
+      "import": "./dist/chai-ui.esm.js",
+      "default": "./dist/chai-ui.esm.js"
+    }
   },
-  "dependencies": {
+  "unpkg": "dist/chai-ui.js",
+  "jsdelivr": "dist/chai-ui.js",
+  "files": [
+    "dist",
+    "readme.md"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "node scripts/build.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
     "esbuild": "^0.25.12"
   },
-  "devDependencies": {}
+  "publishConfig": {
+    "access": "public"
+  }
 }
